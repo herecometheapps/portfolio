@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Encore bon – L'appli qui te rappelle quoi manger avant que ça périme</title>
+<meta name="description" content="Encore bon t'aide à suivre tes produits et à les utiliser avant leur date limite. Page de démonstration.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f4f7ef">
+<link rel="icon" href="fav.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--bg:#f6f8f1;--fg:#14211a;--mut:#5f6d63;--line:#dde4d6;--card:#fff;--g:#2f7d4f;--gs:#dff0e2;--o:#e8890c;--os:#fdebcf;--r:#d6402f;--rs:#fbdcd7;--y:#f3d34c}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--fg);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 40px);margin:0 auto}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px;letter-spacing:-.02em;text-decoration:none}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--g);display:grid;place-items:center}
+.logo svg{width:18px;height:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 24px;border-radius:99px;background:var(--fg);color:#fff;font-weight:500;font-size:16px;text-decoration:none;border:1px solid var(--fg);transition:transform .25s,box-shadow .25s;cursor:pointer;font-family:inherit}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px #0006}
+.btn.out{background:transparent;color:var(--fg);border-color:#14211a40}
+.btn.sm{height:40px;padding:0 18px;font-size:15px}
+.hero{padding:clamp(40px,7vw,96px) 0 clamp(56px,8vw,110px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--gs);color:var(--g);font-weight:500;font-size:14px;padding:7px 14px;border-radius:99px;margin-bottom:24px}
+.pill b{width:7px;height:7px;border-radius:50%;background:var(--g)}
+h1{font-size:clamp(40px,5.6vw,72px);line-height:1.02;letter-spacing:-.035em;font-weight:600}
+h1 em{font-style:normal;color:var(--g)}
+.lead{font-size:clamp(18px,1.6vw,21px);color:var(--mut);max-width:520px;margin-top:22px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.note{font-size:14px;color:var(--mut);margin-top:16px}
+/* phone */
+.ph{justify-self:center;width:min(372px,100%);background:#14211a;border-radius:46px;padding:10px;box-shadow:0 40px 80px -30px #14211a66,0 6px 20px #14211a22;position:relative}
+.scr{background:var(--bg);border-radius:37px;padding:22px 18px 18px;min-height:600px;display:flex;flex-direction:column}
+.sb{display:flex;justify-content:space-between;font-size:12px;font-weight:600;margin-bottom:16px;padding:0 6px}
+.scr h3{font-size:24px;letter-spacing:-.025em;font-weight:600;line-height:1.1}
+.scr .sub{font-size:13px;color:var(--mut);margin:4px 0 14px}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.sum div{background:var(--card);border-radius:14px;padding:10px 6px;text-align:center;border:1px solid var(--line)}
+.sum strong{display:block;font-size:20px;font-weight:600;line-height:1}
+.sum span{font-size:11px;color:var(--mut)}
+.sum .a strong{color:var(--r)}.sum .b strong{color:var(--o)}.sum .c strong{color:var(--g)}
+ul.pl{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px;flex:1}
+.it{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;animation:in .4s both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.em{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:22px;flex:none}
+.it .t{flex:1;min-width:0}
+.it b{display:block;font-weight:500;font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it small{font-size:12px;color:var(--mut);white-space:nowrap}
+.bd{font-size:12px;font-weight:600;padding:5px 10px;border-radius:99px;flex:none}
+.s-r{background:var(--rs);color:var(--r)}.s-o{background:var(--os);color:#a85d00}.s-g{background:var(--gs);color:var(--g)}
+.it button{all:unset;cursor:pointer;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:var(--mut);font-size:16px;flex:none}
+.it button:hover{background:var(--line)}
+.add{display:flex;gap:8px;margin-top:12px}
+.add input{flex:1;min-width:0;height:44px;border-radius:14px;border:1px solid var(--line);background:#fff;padding:0 14px;font:inherit;font-size:15px;outline:none}
+.add input:focus{border-color:var(--g)}
+.add select{height:44px;border-radius:14px;border:1px solid var(--line);background:#fff;padding:0 8px;font:inherit;font-size:14px}
+.add button{height:44px;width:44px;border-radius:14px;border:0;background:var(--g);color:#fff;font-size:22px;cursor:pointer}
+.tip{font-size:12px;color:var(--mut);text-align:center;margin-top:12px}
+.empty{text-align:center;color:var(--mut);font-size:14px;padding:30px 0}
+/* sections */
+section.s{padding:clamp(56px,8vw,104px) 0}
+h2{font-size:clamp(30px,3.8vw,46px);letter-spacing:-.03em;line-height:1.08;font-weight:600;max-width:640px}
+.kick{font-size:14px;font-weight:500;color:var(--g);margin-bottom:14px;letter-spacing:.02em}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px 28px 34px}
+.st .n{width:40px;height:40px;border-radius:50%;background:var(--gs);color:var(--g);font-weight:600;display:grid;place-items:center;margin-bottom:22px}
+.st h3{font-size:22px;letter-spacing:-.02em;font-weight:600;margin-bottom:8px}
+.st p{color:var(--mut);font-size:16px}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:48px}
+.ft{border-radius:28px;padding:36px 34px;min-height:260px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+.ft h3{font-size:24px;letter-spacing:-.02em;font-weight:600;margin-bottom:8px;max-width:340px}
+.ft p{max-width:380px;font-size:16px;opacity:.8}
+.ft .big{position:absolute;top:22px;right:26px;font-size:76px;line-height:1}
+.f1{background:var(--gs)}.f2{background:var(--os)}.f3{background:#e6e1f7}.f4{background:var(--rs)}
+.band{background:var(--fg);color:#fff;border-radius:36px;padding:clamp(40px,6vw,80px);text-align:center;margin-bottom:clamp(40px,6vw,80px)}
+.band h2{margin:0 auto;color:#fff}.band p{color:#ffffffb0;max-width:480px;margin:18px auto 0}
+.band .btn{background:#fff;color:var(--fg);border-color:#fff;margin-top:30px}
+footer{padding:36px 0 48px;font-size:14px;color:var(--mut)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:28px}
+@media (max-width:860px){
+.hero .wrap{grid-template-columns:minmax(0,1fr);gap:44px}
+.steps,.feat{grid-template-columns:1fr}
+.ft{min-height:220px}
+nav .btn{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="#top"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Encore bon</a><a class="btn sm" href="#bientot">Être prévenu·e</a></div></nav>
+<main id="top">
+<header class="hero"><div class="wrap">
+<div>
+<span class="pill"><b></b>Bientôt disponible</span>
+<h1>Mange-le <em>avant</em> qu'il ne périme.</h1>
+<p class="lead">Encore bon garde un œil sur ce qu'il y a dans ton frigo et tes placards, et te dit quoi utiliser en premier. Moins de gaspillage, plus de bons repas.</p>
+<div class="cta"><a class="btn" href="#bientot">Être prévenu·e du lancement</a><a class="btn out" href="#comment">Voir comment ça marche</a></div>
+<p class="note">Essaie l’appli : ajoute un produit, il se range tout seul par urgence.</p>
+</div>
+<div class="ph" aria-label="Aperçu interactif de l'application">
+<div class="scr">
+<div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+<h3>Mon frigo</h3><p class="sub" id="subt">Ce qu'il faut manger en premier</p>
+<div class="sum"><div class="a"><strong id="n1">0</strong><span>Urgent</span></div><div class="b"><strong id="n2">0</strong><span>Cette semaine</span></div><div class="c"><strong id="n3">0</strong><span>Plus tard</span></div></div>
+<ul class="pl" id="pl"></ul>
+<form class="add" id="f" autocomplete="off"><input id="nm" placeholder="Ajouter un produit…" maxlength="28" aria-label="Nom du produit"><select id="dd" aria-label="Se périme dans"><option value="1">Demain</option><option value="3" selected>3 jours</option><option value="7">1 semaine</option><option value="14">2 semaines</option></select><button aria-label="Ajouter">+</button></form>
+<p class="tip">Touche × pour retirer un produit consommé</p>
+</div>
+</div>
+</div></header>
+
+<section class="s" id="comment"><div class="wrap">
+<p class="kick">Comment ça marche</p>
+<h2>Trois gestes, zéro prise de tête.</h2>
+<div class="steps">
+<div class="st"><div class="n">1</div><h3>Ajoute</h3><p>Tape le nom du produit et choisis sa date limite. Quelques secondes, sans te compliquer la vie.</p></div>
+<div class="st"><div class="n">2</div><h3>Garde un œil</h3><p>Tout est trié par urgence : ce qui doit partir vite passe en haut, avec un code couleur clair.</p></div>
+<div class="st"><div class="n">3</div><h3>Consomme à temps</h3><p>Tu sais quoi cuisiner ce soir. Tu retires le produit une fois mangé, et c'est tout.</p></div>
+</div></div></section>
+
+<section class="s" style="padding-top:0"><div class="wrap">
+<p class="kick">Pourquoi tu vas l'aimer</p>
+<h2>Simple pour toi, utile pour la planète.</h2>
+<div class="feat">
+<div class="ft f1"><span class="big">🥗</span><h3>Moins de gaspillage</h3><p>Tu vois ce qui va périmer avant qu'il ne soit trop tard, et tu jettes beaucoup moins.</p></div>
+<div class="ft f2"><span class="big">🔔</span><h3>Des rappels au bon moment</h3><p>Une alerte discrète quand un produit approche de sa date, pour y penser à temps.</p></div>
+<div class="ft f3"><span class="big">🍳</span><h3>Des idées pour cuisiner</h3><p>Tu sais par quoi commencer pour ton prochain repas, sans y réfléchir pendant une heure.</p></div>
+<div class="ft f4"><span class="big">💶</span><h3>Des économies en plus</h3><p>Ce que tu ne jettes plus, tu ne le rachètes pas.</p></div>
+</div></div></section>
+
+<section class="s" id="bientot" style="padding-top:0"><div class="wrap"><div class="band">
+<h2>Encore bon arrive bientôt.</h2>
+<p>Sois parmi les premiers à l'essayer.</p>
+<a class="btn" href="#top">Être prévenu·e du lancement</a>
+</div></div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Encore bon</span><span>Page de démonstration · nom et textes provisoires</span></div></footer>
+<script>
+(function(){
+var DAY=864e5,today=new Date();today.setHours(0,0,0,0);
+function d(n){return new Date(today.getTime()+n*DAY)}
+var E={yaourt:'🥛',lait:'🥛',poulet:'🍗',viande:'🥩',steak:'🥩',poisson:'🐟',saumon:'🐟',pain:'🍞',fromage:'🧀',oeuf:'🥚',œuf:'🥚',epinard:'🥬',épinard:'🥬',salade:'🥬',tomate:'🍅',pomme:'🍎',banane:'🍌',fraise:'🍓',carotte:'🥕',jambon:'🥓',beurre:'🧈',riz:'🍚',pâtes:'🍝',pates:'🍝',soupe:'🍲',pizza:'🍕'};
+function emo(n){n=n.toLowerCase();for(var k in E)if(n.indexOf(k)>-1)return E[k];return '🛒'}
+var items=[{n:'Yaourts nature',d:d(1)},{n:'Poulet rôti',d:d(2)},{n:'Épinards frais',d:d(4)},{n:'Fromage frais',d:d(9)},{n:'Œufs',d:d(16)}];
+var pl=document.getElementById('pl');
+function left(it){return Math.round((it.d-today)/DAY)}
+function st(l){return l<=2?['s-r','r']:l<=7?['s-o','o']:['s-g','g']}
+function lab(l){return l<=0?"Aujourd'hui":l===1?'Demain':l<14?l+' jours':Math.round(l/7)+' sem.'}
+function render(){
+ items.sort(function(a,b){return a.d-b.d});
+ var c=[0,0,0];
+ pl.innerHTML=items.length?'':'<li class="empty">Rien à surveiller pour le moment 🎉</li>';
+ items.forEach(function(it,i){
+  var l=left(it),s=st(l);c[l<=2?0:l<=7?1:2]++;
+  var li=document.createElement('li');li.className='it';
+  var bg={r:'var(--rs)',o:'var(--os)',g:'var(--gs)'}[s[1]];
+  li.innerHTML='<span class="em" style="background:'+bg+'">'+emo(it.n)+'</span><span class="t"><b></b><small>'+(l<=0?'À manger maintenant':l===1?'À manger demain':'Dans '+l+' jours')+'</small></span><span class="bd '+s[0]+'">'+lab(l)+'</span><button aria-label="Retirer">×</button>';
+  li.querySelector('b').textContent=it.n;
+  li.querySelector('button').onclick=function(){items.splice(items.indexOf(it),1);render()};
+  pl.appendChild(li)
+ });
+ document.getElementById('n1').textContent=c[0];document.getElementById('n2').textContent=c[1];document.getElementById('n3').textContent=c[2];
+}
+document.getElementById('f').onsubmit=function(e){
+ e.preventDefault();var i=document.getElementById('nm'),v=i.value.trim();if(!v)return;
+ items.push({n:v.charAt(0).toUpperCase()+v.slice(1),d:d(+document.getElementById('dd').value)});i.value='';render()
+};
+render();
+})();
+</script>
+</body>
+</html>
